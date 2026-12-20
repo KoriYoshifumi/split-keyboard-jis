@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.stl binary
+*.step -text
+*.zip binary
+*.pdf binary
+*.png binary
