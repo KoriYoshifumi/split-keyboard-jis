@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>組み立て手順書</title>
+<meta name="claude:search" content="左右分割キーボードの組み立て手順書。基板が届いてから完成までを、確認、書き込み、はんだ付け、動作確認、組み立ての順に図つきで説明する。各作業にチェック欄があり、進み具合を残せる。白地に濃い灰色とオレンジ。assembly guide, build manual, split keyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1d22);--ink:light-dark(#22252b,#eceae5);--soft:light-dark(#f1f0ec,#26292f);--line:light-dark(#cfcdc6,#474b54);--hot:light-dark(#c23f0b,#ff8a57);--dark:#2b2e35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Yu Gothic UI","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+header{background:var(--dark);color:#f4f2ed}header .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.15;margin:0 0 14px;font-weight:900}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.3;margin:0 0 8px;font-weight:900}
+h3{font-size:19px;margin:0 0 6px;line-height:1.45}p{margin:0 0 12px;max-width:42em}
+img,svg{display:block;max-width:100%;height:auto}figure{margin:0}figure img,figure svg{width:100%;background:#fff;border-radius:6px}
+figcaption{font-size:14px;margin-top:6px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--soft)}nav a{flex:none;color:var(--ink);padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:44px}nav a:hover{background:var(--bg)}
+.alt{background:var(--soft)}.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 36px;padding-top:28px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.stop{background:#c23f0b;color:#fff;padding:14px 18px;border-radius:6px;margin:16px 0;font-weight:700}.stop p{margin:0;max-width:none}
+ul{list-style:none;margin:0;padding:0}label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:10px 0;min-height:44px;cursor:pointer;border-bottom:1px solid var(--line)}
+input{width:22px;height:22px;margin:3px 0 0;accent-color:#c23f0b}input:checked+span{opacity:.6;text-decoration:line-through}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}a{color:var(--hot)}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:32px;margin-top:12px}
+progress{width:100%;height:12px;accent-color:#ff8a57}dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin:16px 0 0}dt,dd{margin:0;padding:12px 8px 12px 0;border-bottom:1px solid var(--line)}dt{font-weight:700}
+button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:none;color:inherit;border-radius:6px;cursor:pointer}
+@media(max-width:680px){header .in,.step,.two{grid-template-columns:minmax(0,1fr)}dl{display:block}dt{border:0;padding-bottom:0}}
+</style></head><body>
+<header class="band"><div class="in"><div><h1>組み立て手順書</h1>
+<p>基板が届いてから完成まで。はんだ付けするのはマイコン2個だけです。オレンジ色が、その手順で動かす部品です。</p>
+<p id="count">チェックを付けると、進み具合が残ります。</p><progress id="bar" value="0" max="1" aria-label="進み具合"></progress></div>
+<figure><img src="hero.png" alt="完成した左右分割キーボードの立体図"></figure></div></header>
+<nav aria-label="目次"><a href="#kit">用意</a><a href="#check">確認</a><a href="#write">書き込み</a><a href="#solder">はんだ付け</a><a href="#test">動作確認</a><a href="#build">組み立て</a><a href="#trouble">困ったら</a></nav>
+
+<section class="band" id="kit"><div class="in"><h2>用意するもの</h2>
+<div class="stop"><p>左右をつなぐ端子（基板の「LINK」）は、形がType-Cなだけの専用端子です。PCや充電器には絶対につながないでください。</p></div>
+<div class="kit"><div><h3>部品</h3><ul data-list="kit1"></ul></div><div><h3>ケース（3Dプリント）</h3><ul data-list="kit2"></ul></div><div><h3>道具</h3><ul data-list="kit3"></ul></div></div></div></section>
+
+<section class="band alt" id="check"><div class="in"><h2>1. 届いた基板を確認する</h2><div class="step"><ul data-list="check"></ul>
+<figure><img src="back.jpg" alt="左手側の基板の裏面。右上がマイコンの穴、左上が左右をつなぐ端子"><figcaption>左手側の裏面。図ではソケットを省いています。</figcaption></figure></div></div></section>
+
+<section class="band" id="write"><div class="in"><h2>2. マイコンにファームを書き込む</h2><p>はんだ付けの前にやると、マイコンの初期不良もここで見つかります。</p>
+<div class="step"><figure><img src="boot.jpg" alt="マイコンのBOOTボタンの位置"></figure><ul data-list="write"></ul></div></div></section>
+
+<section class="band alt" id="solder"><div class="in"><h2>3. マイコンをはんだ付けする</h2><p>1個につき23本、上下の両側で46か所。2個で92か所です。急がなければ難しくありません。</p>
+<h3>向き</h3><p>文字とボタンとUSBの口が見える面を上にします。左右で向きが逆になるので、必ず図と見比べてください。</p>
+<div class="two"><figure><img src="mcu_left.jpg" alt="左手側。USBの口は左の外側、0の穴が奥、5Vの穴が手前"><figcaption>左手側：「0」が奥、「5V」が手前</figcaption></figure><figure><img src="mcu_right.jpg" alt="右手側。USBの口は右の外側、5Vの穴が奥、0の穴が手前"><figcaption>右手側：「5V」が奥、「0」が手前</figcaption></figure></div>
+<h3 style="margin-top:28px">専用の台に載せる</h3><p>オレンジ色の台が、基板の角と高さを決めます。図は基板を浮かせて描いています。反対側のふちは、長い「足」で支えます。</p><div class="two"><figure><img src="jig_L1.png" alt="左・表：L1に載せ、マイコン側を付ける"><figcaption>左・表：L1に載せ、マイコン側を付ける</figcaption></figure><figure><img src="jig_L2.png" alt="左・裏：L2に載せ替え、基板側を付ける"><figcaption>左・裏：L2に載せ替え、基板側を付ける</figcaption></figure><figure><img src="jig_R1.png" alt="右・表：R1に載せ、マイコン側を付ける"><figcaption>右・表：R1に載せ、マイコン側を付ける</figcaption></figure><figure><img src="jig_R2.png" alt="右・裏：R2に載せ替え、基板側を付ける"><figcaption>右・裏：R2に載せ替え、基板側を付ける</figcaption></figure></div><div class="step"><figure><svg viewBox="0 0 600 330" role="img" aria-label="横から見た図。基板の上に黄色い樹脂、その上にマイコン。裏に出たピンは3ミリ以内に切る"><rect width="600" height="330" fill="#fff"/>
+<rect x="60" y="190" width="370" height="34" fill="#17663a"/><rect x="60" y="86" width="370" height="22" fill="#24479b"/><rect x="180" y="108" width="120" height="16" fill="#333"/><rect x="60" y="44" width="110" height="42" rx="8" fill="#b9bcc2"/>
+<g fill="#e9bd1d"><rect x="196" y="126" width="0" height="0"/><rect x="330" y="108" width="80" height="82"/><rect x="80" y="108" width="80" height="82"/></g>
+<g fill="#8d9096"><rect x="96" y="108" width="7" height="176"/><rect x="137" y="108" width="7" height="176"/><rect x="346" y="70" width="7" height="214"/><rect x="387" y="70" width="7" height="214"/></g>
+<g fill="#c23f0b"><path d="M333 86q16-6 16-18 0 12 17 18zM374 86q16-6 16-18 0 12 17 18z"/><path d="M83 224q16 6 16 22 0-16 17-22zM124 224q16 6 16 22 0-16 17-22zM333 224q16 6 16 22 0-16 17-22zM374 224q16 6 16 22 0-16 17-22z"/></g>
+<path d="M60 268H430" stroke="#c23f0b" stroke-width="3" stroke-dasharray="8 6"/>
+<g font-size="17" fill="#22252b" font-family="sans-serif"><text x="444" y="102">マイコン</text><text x="444" y="155">黄色い樹脂</text><text x="444" y="213">基板</text><text x="444" y="274" fill="#c23f0b" font-weight="700">3mm以内で切る</text><text x="66" y="34">USBの口</text><text x="300" y="50" fill="#c23f0b" font-weight="700">上側もはんだ付け</text><text x="176" y="146">チップは下向き</text></g></svg><figcaption>横から見た図（大きさは目安）。基板の裏からケースの底までは3.8mmです。</figcaption></figure><ul data-list="solder"></ul></div></div></section>
+
+<section class="band" id="test"><div class="in"><h2>4. 組み立てる前に、全キーを試す</h2><p>ここで直せば、分解せずに済みます。</p>
+<div class="stop"><p>左右をつなぐケーブルは、PCからUSBを抜いた状態で抜き差ししてください。</p></div>
+<div class="step"><ul data-list="test"></ul><figure><img src="test.jpg" alt="キー1個分のソケットの2つの端子をつなぐ位置"><figcaption>裏面のキー1個分。オレンジの枠がソケット両端の金属です。隣のキーの金属には触れないように。</figcaption></figure></div></div></section>
+
+<section class="band alt" id="build"><div class="in"><h2>5. 組み立てる</h2><p>図は左手側です。右手側も同じ順番で組みます。</p><div class="stop"><p>順番を守ってください。スタビライザーは最初、ネジはスイッチより先です。ネジの頭の一部がスイッチの下に隠れるため、後からは締められません。</p></div><div id="steps"></div></div></section>
+
+<section class="band" id="trouble"><div class="in"><h2>困ったら</h2><dl><dt>1個だけ反応しない</dt><dd>スイッチを抜き、金属の足が曲がっていないか見ます。まっすぐに直して差し直します。</dd><dt>縦や横の1列がまとめて反応しない</dt><dd>マイコンのはんだ付けを疑います。その列のピンを温め直します。</dd><dt>右手側が全部反応しない</dt><dd>USBを抜いてから、左右のケーブルを確認します。充電専用ではなく、データ通信対応のものが必要です。右のファイルを書いたかも確かめます。</dd><dt>PCがまったく認識しない</dt><dd>すぐUSBを抜き、「5V」と「GND」の間がはんだでつながっていないか見ます。次に、PC用ケーブルがデータ通信対応か確かめます。</dd><dt>熱い、焦げたにおいがする</dt><dd>すぐUSBを抜きます。写真を撮って原因がわかるまで、つなぎ直さないでください。</dd></dl>
+<p style="margin-top:20px">この手順は設計データから作りました。実物での組み立てはこれが初めてです。図と違うところがあれば、無理に押し込まず止まってください。</p><button id="reset" type="button">チェックを全部外す</button></div></section>
+<script>{
+const FW='https://github.com/KoriYoshifumi/split-keyboard-jis/blob/main/software/firmware/';
+const L={
+kit1:['基板 左右1枚ずつ（部品が付いたもの）','マイコン RP2040-Zero 2個','ピンの列：9本を4つ、5本を2つ','スタビライザー 2個','スイッチ 70個（左31・右39）','キーキャップ','M2×12mm 皿ネジ 17本（左8・右9）','M2ナット 17個','USBケーブル（PC用・データ通信対応）','両端Type-Cのケーブル（左右用・データ通信対応）'],
+kit2:['底 左右','プレート 左右','奥のカバー 左右','傾ける台 左右（使う場合だけ）'],
+kit3:['はんだごてと、こて台','はんだ','ニッパーと保護メガネ','金属のピンセット','小さいプラスドライバー（ネジに合うもの）','マスキングテープ','あればテスター','はんだ付け用の台 5個（L1・L2・R1・R2・足、3Dプリント）'],
+check:['部品付きの基板を、左右1枚ずつ選ぶ。残りは予備にする','割れ、反り、大きな傷がないか見る','黒いソケットが全部付いているか数える（左31・右39）','ソケットが浮いたり傾いたりしていないか見る','左右とも、表と裏の写真を撮っておく'],
+write:['BOOTボタンを押したまま、マイコンをUSBでPCにつなぐ','「RPI-RP2」というドライブが出たら、ボタンを離す',`1個目に<a href="${FW}split_jis_left.uf2">左手側のファイル</a>をコピーする`,`2個目に<a href="${FW}split_jis_right.uf2">右手側のファイル</a>をコピーする`,'コピー後にドライブが自動で消えれば成功','テープを貼って「左」「右」と書く。見た目では区別できません'],
+solder:['PCからUSBを抜いておく','基板の角を台（L1かR1）に、反対側のふちを足に載せる。ピンの長い側を下にして、9本・9本・5本を穴に差す','「左」「右」のテープを見て、マイコンを上に載せる。向きを図と見比べる','マイコンが水平か確かめ、対角の2か所だけ先に付ける。傾いていたら温めて直す','上側の残り21か所を付ける。こてを2〜3秒当ててから、はんだを流す','マイコンを基板にテープで留めてから裏返し、台（L2かR2）と足に載せる。浮きがないか見て、下側の23か所を付ける。「GND」は熱が逃げるので少し長めに','裏に出たピンを3mm以内に切る。飛ぶので保護メガネをかける','隣どうしがはんだでつながっていないか見る。テスターがあれば「5V」と「GND」が導通しないことも確認','もう片方も同じように付ける','換気をする。終わったら手を洗う（基板のはんだは鉛入りです）'],
+test:['左の基板だけを、マイコンのUSBの口でPCにつなぐ','PCのキーボード設定を「日本語（106/109キー）」にする','メモ帳を開き、文字キーのソケットを1つずつピンセットでつなぐ。その文字が出れば合格','<a href="https://get.vial.today/">Vial</a>を開き、キーの反応を見る画面（Matrix tester）で、文字の出ないキーも調べる。解除を求められたら、手持ちのスイッチを「Esc」と「6」に差して同時に長押し','USBを抜き、左右の「LINK」どうしをケーブルでつなぐ。その後で左だけをPCにつなぐ','右の39キーも同じように調べる','USBを抜いてから、左右のケーブルを外す']};
+const B=[
+['スタビライザーを基板に付ける','s_stab.png','左は「Shift」、右は「Enter」の場所です。',['基板の表側から、大きい穴と小さい穴に合わせて差す','四隅まで押し込み、浮きがないか見る','針金が軽く動くか確かめる']],
+['底の裏からナットを入れる','s_nut.png','底を裏返した図です。六角形のくぼみに1個ずつ入れます。',['ナットを入れる（左8・右9）','落ちないようにマスキングテープでふさぐ','底を表に戻す']],
+['基板を底に入れる','s_drop.png','USBの口と左右用の端子を、壁の穴に合わせます。',['真上からゆっくり下ろす','基板が柱の上に水平に載っているか見る','引っかかるときは、裏に出たピンの長さを見直す']],
+['プレートを載せ、手前のネジを締める','s_plate.png','左は6本、右は7本です。奥の2本はまだ使いません。',['プレートを基板の上に載せる','ネジを上から差し、全部を軽く締める','最初は薄い膜を突き破るので、少し固く感じます','全体を均等に締める。止まったらそれ以上回さない']],
+['奥のカバーを付ける','s_cover.png','「USB」の文字がマイコンの上に来ます。',['カバーを載せる','奥のネジ2本を締める','USBケーブルが口に入るか確かめる']],
+['スイッチを差す','s_sw.png','ソケットを壊しやすいのは、足が曲がったまま押したときです。',['金属の足2本がまっすぐか、1個ずつ見る','足を奥側に向け、真上から押す','プレートに「カチッ」とはまるまで入れる（左31・右39）','キーキャップを付ける前に、もう一度全キーを試す']],
+['キーキャップをはめる','s_caps.png','ここまで来れば、あと少しです。',['文字の並びを見ながら、真上から押す','ShiftとEnterは、スタビライザーの両端も一緒にはめる','引っかからずに戻るか、全部押してみる','必要なら、傾ける台に載せる']]];
+const row=(k,t,i)=>`<li><label><input type="checkbox" id="${k}-${i}"><span>${t}</span></label></li>`;
+for(const u of document.querySelectorAll('[data-list]'))u.innerHTML=L[u.dataset.list].map((t,i)=>row(u.dataset.list,t,i)).join('');
+document.getElementById('steps').innerHTML=B.map(([h,im,p,l],n)=>`<article class="step"><figure><img src="${im}" alt="${h}図"></figure><div><h3>5-${n+1}. ${h}</h3><p>${p}</p><ul>${l.map((t,i)=>row('b'+n,t,i)).join('')}</ul></div></article>`).join('');
+const KEY='build-guide-v1',all=[...document.querySelectorAll('input')];let s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const show=()=>{const n=all.filter(e=>e.checked).length;document.getElementById('bar').value=n/all.length;document.getElementById('count').textContent=`${all.length}項目のうち${n}項目が完了`};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(all.filter(e=>e.checked).map(e=>[e.id,1]))))}catch(e){}show()};
+all.forEach(e=>{e.checked=!!s[e.id];e.addEventListener('change',save)});
+document.getElementById('reset').addEventListener('click',()=>{all.forEach(e=>e.checked=false);save()});show();
+}</script></body></html>
